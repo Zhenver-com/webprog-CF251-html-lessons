@@ -17,6 +17,89 @@
 
   <!-- Responsive Web Design -->
   <link rel="stylesheet" href="css/responsive.css">
+
+  <style>
+    .dom-controls {
+      margin-top: 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+    }
+
+    .dom-btn {
+      padding: 0.55rem 1.1rem;
+      border: 2px solid currentColor;
+      border-radius: 6px;
+      font-weight: 700;
+      cursor: pointer;
+      background: transparent;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    .dom-btn:hover {
+      transform: translateY(-1px);
+      opacity: 0.9;
+    }
+
+    .greeting-banner {
+      margin-top: 0.75rem;
+      padding: 0.65rem 1rem;
+      border-left: 4px solid #e10600;
+      border-radius: 4px;
+      font-weight: 600;
+      display: none;
+    }
+
+    /* Bike & Motor Racing Theme via DOM class toggle */
+    body.racing-theme {
+      background-color: #111317;
+      color: #f4f4f6;
+    }
+
+    body.racing-theme .page {
+      border-top: 5px solid #e10600;
+    }
+
+    body.racing-theme .hero-header {
+      background: linear-gradient(135deg, #1b1f27 0%, #2a0d10 100%);
+      color: #ffffff;
+      border-bottom: 3px solid #e10600;
+    }
+
+    body.racing-theme .section {
+      background-color: #191c24;
+      border: 1px solid #2c313d;
+      border-left: 4px solid #ff7b00;
+      color: #f4f4f6;
+    }
+
+    body.racing-theme h2,
+    body.racing-theme .highlight {
+      color: #ff3b1f;
+    }
+
+    body.racing-theme a {
+      color: #ff9e2c;
+    }
+
+    body.racing-theme table,
+    body.racing-theme th,
+    body.racing-theme td {
+      border-color: #343a48;
+    }
+
+    body.racing-theme th {
+      background-color: #e10600;
+      color: #ffffff;
+    }
+
+    body.racing-theme .greeting-banner {
+      background-color: #241316;
+      color: #fff3b0;
+      border-left-color: #ff9e2c;
+    }
+  </style>
 </head>
 <body>
 
@@ -34,6 +117,13 @@
           <li><a href="#gallery">Gallery</a></li>
         </ul>
       </nav>
+
+      <!-- Task 02: HTML DOM Interactive Controls -->
+      <div class="dom-controls">
+        <button type="button" id="sayHiBtn" class="dom-btn">Say Hi</button>
+        <button type="button" id="racingThemeBtn" class="dom-btn">Racing Theme: OFF</button>
+      </div>
+      <p id="greetingOutput" class="greeting-banner" role="status" aria-live="polite"></p>
     </header>
 
     <section class="section" id="about">
@@ -110,6 +200,26 @@
       </div>
     </section>
   </main>
+
+  <script>
+    const sayHiBtn = document.getElementById("sayHiBtn");
+    const greetingOutput = document.getElementById("greetingOutput");
+    const racingThemeBtn = document.getElementById("racingThemeBtn");
+
+    // 1. DOM Greeting Message when "Say Hi" is clicked
+    sayHiBtn.addEventListener("click", () => {
+      greetingOutput.textContent = "Hello! Welcome to my profile! Ready for a two-wheel ride?";
+      greetingOutput.style.display = "block";
+    });
+
+    // 2. DOM Theme Switcher to Bike & Motor Racing Theme
+    racingThemeBtn.addEventListener("click", () => {
+      const isRacingActive = document.body.classList.toggle("racing-theme");
+      racingThemeBtn.textContent = isRacingActive
+        ? "Racing Theme: ON (Track Mode)"
+        : "Racing Theme: OFF";
+    });
+  </script>
 
 </body>
 </html>
