@@ -1,183 +1,200 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="author" content="Krissh Zhenver Macatuggal">
-  <title>Zhen's Personal Profile</title>
-  <style>
-    body { font-family: Arial, sans-serif; background-color: #e8f1ff; color: #333333; margin: 30px; }
-    h1, h2 { color: #1f4e99; }
-    h2 { margin-top: 0; }
-
-    /* ---------- CSS GRID: overall page layout ---------- */
-    .page {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      grid-template-areas:
-        "title     title"
-        "about     about"
-        "education experience"
-        "education hobbies"
-        "links     gallery";
-      gap: 20px;
-    }
-    .page > h1 { grid-area: title; margin: 0; }
-    #about      { grid-area: about; }
-    #education  { grid-area: education; }
-    #experience { grid-area: experience; }
-    #hobbies    { grid-area: hobbies; }
-    #links      { grid-area: links; }
-    #gallery    { grid-area: gallery; }
-
-    /* ---------- CSS FLEXBOX: layout inside the sections ---------- */
-    .section {
-      background-color: white;
-      padding: 15px;
-      border-radius: 10px;
-      display: flex;            /* each card is a flex column */
-      flex-direction: column;
-    }
-
-    .highlight { color: #2b6fd6; font-weight: bold; }
-
-    /* Hobbies as a row of "chips" */
-    .chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      list-style: none;
-      padding: 0;
-      margin: 0;
-    }
-    .chips li {
-      background-color: #cfe0fb;
-      color: #1f4e99;
-      padding: 8px 14px;
-      border-radius: 20px;
-    }
-
-    /* Links as a wrapping button row */
-    .link-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      list-style: none;
-      padding: 0;
-      margin: 0;
-    }
-    .link-row a {
-      display: block;
-      background-color: #2b6fd6;
-      color: white;
-      text-decoration: none;
-      padding: 8px 14px;
-      border-radius: 6px;
-    }
-    .link-row a:hover { background-color: #1f4e99; }
-
-    /* Gallery as a flex row that wraps */
-    .gallery-flex {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 15px;
-      justify-content: center;
-    }
-    .gallery-flex img {
-      flex: 1 1 150px;
-      max-width: 300px;
-      height: auto;
-      border-radius: 10px;
-      border: 3px solid #2b6fd6;
-      box-sizing: border-box;
-    }
-
-    table { width: 100%; }
-    table, th, td { border: 1px solid #999999; border-collapse: collapse; padding: 8px; }
-    th { background-color: #cfe0fb; }
-
-    /* Stack everything on small screens */
-    @media (max-width: 700px) {
-      .page {
-        grid-template-columns: 1fr;
-        grid-template-areas:
-          "title"
-          "about"
-          "education"
-          "experience"
-          "hobbies"
-          "links"
-          "gallery";
-      }
-    }
-  </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zhen's Personal Profile | Court & Code</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/flexbox.css" />
 </head>
 <body>
+  <!-- Subtle Court Background Doodles -->
+  <div class="court-doodles" aria-hidden="true">
+    <!-- Basketball Doodle 1 -->
+    <svg class="doodle doodle-ball-top" viewBox="0 0 120 120" fill="none">
+      <circle cx="60" cy="60" r="54" stroke="#ea580c" stroke-width="3.5" />
+      <path d="M6 60H114" stroke="#ea580c" stroke-width="2.5" />
+      <path d="M60 6V114" stroke="#ea580c" stroke-width="2.5" />
+      <path d="M22 18C44 38 44 82 22 102" stroke="#ea580c" stroke-width="2.5" />
+      <path d="M98 18C76 38 76 82 98 102" stroke="#ea580c" stroke-width="2.5" />
+    </svg>
 
-  <main class="page">
-    <h1>Personal Profile Web Page</h1>
+    <!-- Basketball Doodle 2 -->
+    <svg class="doodle doodle-ball-bottom" viewBox="0 0 120 120" fill="none">
+      <circle cx="60" cy="60" r="54" stroke="#1e293b" stroke-width="3.5" />
+      <path d="M6 60H114" stroke="#1e293b" stroke-width="2.5" />
+      <path d="M60 6V114" stroke="#1e293b" stroke-width="2.5" />
+      <path d="M20 22C42 40 42 80 20 98" stroke="#1e293b" stroke-width="2.5" />
+      <path d="M100 22C78 40 78 80 100 98" stroke="#1e293b" stroke-width="2.5" />
+    </svg>
 
-    <div class="section" id="about">
-      <h2>About Me (Krissh Zhenver Macatuggal)</h2>
-      <p>Hollaa!! I'm <span class="highlight">Zhen</span>! I am currently enrolled in the IT course.</p>
-    </div>
+    <!-- Hoop & Backboard Doodle -->
+    <svg class="doodle doodle-hoop" viewBox="0 0 160 130" fill="none">
+      <rect x="20" y="14" width="82" height="54" rx="4" stroke="#ea580c" stroke-width="3" />
+      <rect x="44" y="34" width="34" height="22" stroke="#ea580c" stroke-width="2.2" />
+      <line x1="42" y1="68" x2="80" y2="68" stroke="#1e293b" stroke-width="3.5" stroke-linecap="round" />
+      <path d="M45 68L50 104H72L77 68" stroke="#ea580c" stroke-width="2.2" stroke-linejoin="round" />
+      <path d="M51 86H71M48 95H74" stroke="#ea580c" stroke-width="1.8" />
+    </svg>
+  </div>
 
-    <div class="section" id="education">
-      <h2>Education / Achievements</h2>
-      <table>
-        <tr>
-          <th>Item</th>
-          <th>Details</th>
-        </tr>
-        <tr>
-          <td>Nickname</td>
-          <td>Zhen</td>
-        </tr>
-        <tr>
-          <td>Senior High School Strand</td>
-          <td>HUMSS</td>
-        </tr>
-        <tr>
-          <td>Course</td>
-          <td>Information Technology</td>
-        </tr>
-      </table>
-      <ol>
-        <li>Graduated senior high school under the HUMSS strand</li>
-        <li>Currently studying Information Technology</li>
-      </ol>
-    </div>
-
-    <div class="section" id="experience">
-      <h2>IT Experience</h2>
-      <p>I have <span class="highlight">no IT experience yet</span>, and I am excited to learn.</p>
-    </div>
-
-    <div class="section" id="hobbies">
-      <h2>Hobbies &amp; Interests</h2>
-      <ul class="chips">
-        <li>Biking</li>
-        <li>Riding my motorcycle</li>
-      </ul>
-    </div>
-
-    <div class="section" id="links">
-      <h2>Links</h2>
-      <ul class="link-row">
-        <li><a href="https://github.com/Zhenver-com" target="_blank">My GitHub profile</a></li>
-        <li><a href="https://www.w3schools.com/html/" target="_blank">W3Schools HTML Tutorial</a></li>
-        <li><a href="../home/index.html">Go to my home page</a></li>
-      </ul>
-    </div>
-
-    <div class="section" id="gallery">
-      <h2>Picture Gallery</h2>
-      <div class="gallery-flex">
-        <img id="profile-photo" src="Zhenver.jpeg" alt="Zhenver">
-        <img src="Zhenver.jpeg" alt="Zhenver">
+  <div class="page-wrapper">
+    <!-- Top Header / Hero -->
+    <header class="site-header flex-between">
+      <div class="header-brand flex-row">
+        <span class="jersey-badge" aria-hidden="true">#23</span>
+        <div>
+          <p class="eyebrow">PERSONAL PROFILE • IT STUDENT</p>
+          <h1>Krissh Zhenver Macatuggal</h1>
+        </div>
       </div>
-    </div>
-  </main>
 
+      <!-- Mini Basketball Doodle Badge -->
+      <div class="court-tag flex-row">
+        <svg class="mini-ball" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <circle cx="16" cy="16" r="14" fill="#ea580c" stroke="#1e293b" stroke-width="2" />
+          <path d="M2 16H30M16 2V30" stroke="#1e293b" stroke-width="1.6" />
+          <path d="M6 5C12 10 12 22 6 27M26 5C20 10 20 22 26 27" stroke="#1e293b" stroke-width="1.6" />
+        </svg>
+        <span>Playmaker in Training</span>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <!-- About Me Card -->
+      <section id="about" class="card">
+        <div class="section-header flex-row">
+          <span class="court-dot"></span>
+          <h2>About Me</h2>
+        </div>
+        <p class="lead-text">
+          Hollaa!! I'm <strong class="highlight-name">Zhen</strong>! I am currently enrolled in the
+          <strong>Information Technology</strong> course, building my fundamentals step by step—just
+          like practicing jump shots every day on the court.
+        </p>
+      </section>
+
+      <!-- Two-Column Flexbox Row: Education & IT Experience / Hobbies -->
+      <div class="flex-two-col">
+        <!-- Education / Achievements -->
+        <section id="education" class="card flex-grow-1">
+          <div class="section-header flex-row">
+            <span class="court-dot"></span>
+            <h2>Education / Achievements</h2>
+          </div>
+
+          <div class="table-wrap">
+            <table class="profile-table">
+              <thead>
+                <tr>
+                  <th>Item</th>
+                  <th>Details</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Nickname</td>
+                  <td>Zhen</td>
+                </tr>
+                <tr>
+                  <td>Senior High School Strand</td>
+                  <td>HUMSS</td>
+                </tr>
+                <tr>
+                  <td>Course</td>
+                  <td>Information Technology</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <ol class="milestone-list">
+            <li>Graduated senior high school under the HUMSS strand</li>
+            <li>Currently studying Information Technology</li>
+          </ol>
+        </section>
+
+        <!-- Right Stack: IT Experience + Hobbies & Interests -->
+        <div class="flex-col-stack">
+          <section id="experience" class="card">
+            <div class="section-header flex-row">
+              <span class="court-dot"></span>
+              <h2>IT Experience</h2>
+            </div>
+            <p>
+              I have <a href="#education" class="inline-link">no IT experience yet</a>, and I am
+              excited to learn.
+            </p>
+          </section>
+
+          <section id="hobbies" class="card">
+            <div class="section-header flex-row">
+              <span class="court-dot"></span>
+              <h2>Hobbies & Interests</h2>
+            </div>
+            <div class="flex-chips">
+              <span class="chip">Basketball</span>
+              <span class="chip">Biking</span>
+              <span class="chip">Riding my motorcycle</span>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <!-- Two-Column Flexbox Row: Links & Picture Gallery -->
+      <div class="flex-two-col">
+        <section id="links" class="card links-card">
+          <div class="section-header flex-row">
+            <span class="court-dot"></span>
+            <h2>Links</h2>
+          </div>
+          <p class="muted-text">Quick access to my profiles and learning resources:</p>
+          <div class="flex-buttons">
+            <a
+              href="https://github.com/Zhenver-com"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-primary"
+            >
+              My GitHub profile
+            </a>
+            <a
+              href="https://www.w3schools.com/html/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-secondary"
+            >
+              W3Schools HTML Tutorial
+            </a>
+            <a href="../index.html" class="btn btn-outline">
+              Go to my home page
+            </a>
+          </div>
+        </section>
+
+        <section id="gallery" class="card gallery-card flex-grow-1">
+          <div class="section-header flex-row">
+            <span class="court-dot"></span>
+            <h2>Picture Gallery</h2>
+          </div>
+          <div class="flex-gallery">
+            <figure class="photo-frame">
+              <img src="../Zhenver.jpeg" alt="Zhen standing beside his motorcycle" />
+              <figcaption>On the ride</figcaption>
+            </figure>
+            <figure class="photo-frame">
+              <img src="../Zhenvermotor.jfif" alt="Zhen's motorcycle parked outdoors" />
+              <figcaption>Cruising mode</figcaption>
+            </figure>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer flex-between">
+      <span>© 2026 Krissh Zhenver Macatuggal (Zhen)</span>
+      <span class="footer-note">Built with HTML & Flexbox • Basketball Edition</span>
+    </footer>
+  </div>
 </body>
 </html>

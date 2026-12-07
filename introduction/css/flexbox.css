@@ -1,0 +1,78 @@
+/* ==========================================================================
+   FLEXBOX.CSS — Flexbox Layouts & Responsive Alignment
+   ========================================================================== */
+
+.flex-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.main-content {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Two-Column Row */
+.flex-two-col {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  align-items: stretch;
+}
+
+.flex-two-col > .card {
+  flex: 1 1 320px;
+}
+
+/* Stacked Column inside Row */
+.flex-col-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  flex: 1 1 320px;
+}
+
+.flex-grow-1 {
+  flex: 1 1 auto;
+}
+
+/* Chips, Buttons, and Gallery */
+.flex-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.flex-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.flex-gallery {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+/* Mobile Adjustments */
+@media (max-width: 600px) {
+  .site-header,
+  .card {
+    padding: 18px 16px;
+  }
+
+  .flex-buttons .btn {
+    flex: 1 1 100%;
+  }
+}
