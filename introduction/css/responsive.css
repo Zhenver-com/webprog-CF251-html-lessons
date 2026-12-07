@@ -1,0 +1,182 @@
+
+/* =================================
+   RESPONSIVE.CSS
+   TABLET AND MOBILE DESIGN
+================================= */
+
+/* TABLET */
+@media screen and (max-width: 900px) {
+
+    .container {
+        width: 94%;
+    }
+
+    .hero {
+        gap: 35px;
+        padding: 65px 3%;
+    }
+
+    .hero-image {
+        flex-basis: 320px;
+    }
+
+    .hero-image img {
+        height: 350px;
+    }
+
+    #about,
+    #education,
+    #experience,
+    #hobbies,
+    #gallery {
+        grid-template-columns: 1fr 2fr;
+        gap: 25px;
+    }
+
+    .gallery {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .gallery-item img {
+        height: 320px;
+    }
+
+}
+
+/* MOBILE */
+@media screen and (max-width: 600px) {
+
+    .container {
+        width: 92%;
+    }
+
+    .navbar {
+        position: relative;
+        flex-wrap: wrap;
+        padding: 18px 0;
+    }
+
+    .navbar h3 {
+        font-size: 10px;
+        margin-right: auto;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .navbar nav {
+        display: none;
+        position: absolute;
+        top: 75px;
+        left: 0;
+        width: 100%;
+        background: var(--white);
+        padding: 20px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 18px;
+        z-index: 10;
+        border: 1px solid var(--border);
+    }
+
+    .navbar nav.active {
+        display: flex;
+    }
+
+    .hero {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 60px 3%;
+        gap: 40px;
+    }
+
+    .hero-image {
+        width: 85%;
+        margin: auto;
+    }
+
+    .hero-image img {
+        height: 350px;
+    }
+
+    h1 {
+        font-size: 53px;
+    }
+
+    h2 {
+        font-size: 37px;
+    }
+
+    #about,
+    #education,
+    #experience,
+    #hobbies,
+    #gallery {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 20px;
+        padding: 60px 3%;
+    }
+
+    #education .section-number,
+    #education .section-heading,
+    #hobbies .section-number,
+    #gallery .section-number,
+    #gallery .section-heading {
+        grid-column: auto;
+    }
+
+    .education-card,
+    .experience-card {
+        padding: 22px;
+    }
+
+    table th,
+    table td {
+        padding: 10px 7px;
+        font-size: 11px;
+    }
+
+    .gallery {
+        grid-template-columns: 1fr;
+    }
+
+    .gallery-item img {
+        height: 350px;
+    }
+
+    .footer {
+        padding: 65px 18px 25px;
+    }
+
+    .footer-links {
+        flex-direction: column;
+        gap: 20px;
+    }
+}
+
+/* SMALL MOBILE */
+@media screen and (max-width: 380px) {
+
+    h1 {
+        font-size: 43px;
+    }
+
+    h2 {
+        font-size: 32px;
+    }
+
+    .hero-image img {
+        height: 280px;
+    }
+
+    .gallery-item img {
+        height: 280px;
+    }
+
+    .achievement {
+        gap: 10px;
+    }
+
+}
