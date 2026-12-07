@@ -1,0 +1,63 @@
+
+/* =================================
+   GRID.CSS
+   CSS GRID LAYOUT
+================================= */
+
+/* About section */
+#about {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 50px;
+}
+
+/* Education and experience */
+#education {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 20px;
+}
+
+#education .section-number {
+    grid-column: 1 / -1;
+}
+
+#education .section-heading {
+    grid-column: 1 / -1;
+}
+
+/* Experience */
+#experience {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 30px;
+}
+
+/* Hobbies */
+#hobbies {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 30px;
+}
+
+#hobbies .section-number {
+    grid-column: 1 / -1;
+}
+
+/* Gallery */
+#gallery {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 25px;
+}
+
+#gallery .section-number,
+#gallery .section-heading {
+    grid-column: 1 / -1;
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
