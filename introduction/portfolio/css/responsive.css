@@ -1,0 +1,8 @@
+@media(max-width:1150px){.wrap{padding-block:130px 40px}.hud .bars,.cash{display:none}}
+@media(max-width:720px){
+  .hero{grid-template-columns:minmax(0,1fr);gap:26px;padding:24px 18px}
+  .card{width:230px;margin:0 auto}
+  .two,.three,.gb{grid-template-columns:minmax(0,1fr)}
+  .who small{display:none}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}

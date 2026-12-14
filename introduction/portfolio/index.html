@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zhen &amp; Krissh</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Chakra+Petch:wght@600;700&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+<div class="who">
+  <img src="images/profile.jpg" alt="">
+  <div><small>LOS SANTOS // APC SECTOR</small><b>Zhen &amp; Krissh</b></div>
+  <button id="sound" type="button" aria-pressed="false" aria-label="Turn sound on">🔇</button>
+</div>
+<div class="hud" aria-hidden="true">
+  <div class="wanted"><small>WANTED</small><span id="wanted"><i class="on">★</i><i>★</i><i>★</i><i>★</i><i>★</i></span></div>
+  <div class="clock" id="clock">00:00</div>
+  <div class="cash">$999,999</div>
+  <div class="bars"><i></i><i></i></div>
+</div>
+
+<main class="wrap">
+  <header class="hero panel">
+    <figure class="card">
+      <label class="swap">📷 Swap photo<input type="file" accept="image/*" id="swapMe"></label>
+      <img id="me" src="images/profile.jpg" alt="Krissh with arms raised, facing a sunset over the city">
+      <figcaption><span class="tag" style="background:var(--green);color:#071007">BS IT // APC</span> <span class="tag" style="background:var(--pink)">Gemini ♊</span><b>Krissh Zhenver D. Macatuggal</b></figcaption>
+    </figure>
+    <div style="min-width:0">
+      <span class="tag p" style="border:1px solid var(--pink)">● Player 1 online // Alias: Zhen &amp; Krissh</span>
+      <h1>Chasing horizons, <span class="g">crafting code</span> &amp; riding free.</h1>
+      <p class="sub">BS Information Technology student // Asia Pacific College</p>
+      <p>Welcome to my Los Santos dossier. Known on the streets as <b>Zhen</b> or <b>Krissh</b>, I bring classic Gemini dual-threat energy to every mission, starting out in web and app building, exploring hardware hands-on, and making time for road rides and court runs. Grab a seat, scroll around, and see what I've been up to.</p>
+      <nav aria-label="Sections">
+        <a class="btn green" href="#about">Player dossier</a>
+        <a class="btn" href="#missions">Side missions</a>
+        <a class="btn" href="#gallery">Gallery</a>
+        <a class="btn" href="#projects">Crew heists</a>
+        <a class="btn" href="#socials">iFruit</a>
+        <a class="btn pink" href="#guestbook">★ 5-star guestbook</a>
+        <a class="btn" href="#resources">Credits</a>
+      </nav>
+    </div>
+  </header>
+
+  <section id="about">
+    <div class="head"><div><div class="eyebrow g">Menu // Character file &amp; stats</div><h2>About me // Player dossier</h2></div><span class="tag y">Zodiac: Gemini ♊</span></div>
+    <div class="two">
+      <article class="panel pad">
+        <h3>🕵️ Identity &amp; origin story</h3>
+        <p>What's good! I'm <b>Krissh Zhenver D. Macatuggal</b>, though around campus and on the road, everyone calls me <b class="g">Zhen</b> or <b class="g">Krissh</b>. I'm currently grinding through my <b>Bachelor of Science in Information Technology (BS IT)</b> at <b class="c">Asia Pacific College</b>. I treat every semester like an open-world campaign filled with new tech stacks, late-night practice sessions and team builds.</p>
+        <p>Being a <b class="p">Gemini</b> means I run on dual-mode energy. One half of me is learning UI/UX design and OutSystems app logic, while the other half wants open roads on two wheels and games on the basketball court.</p>
+        <p>What I enjoy most is exploring hardware. I learn best with my hands, opening things up, connecting parts and figuring out why something isn't working. I'm still at the starting level and leveling up. Every bug is a boss fight, every deadline is a timed mission, and every finished project is one more star on the board.</p>
+        <div class="facts">
+          <div><small>Full name</small>Krissh Zhenver D. Macatuggal</div>
+          <div class="g"><small>Nicknames</small>Zhen &amp; Krissh</div>
+          <div class="c"><small>Academy &amp; course</small>Asia Pacific College, BS IT</div>
+          <div class="p"><small>Zodiac sign</small>Gemini (dual-threat build)</div>
+        </div>
+      </article>
+      <article class="panel pad stats">
+        <div class="row"><h3>Player attributes</h3><button type="button" class="btn" id="boost">⚡ Boost stats</button></div>
+        <p style="margin-top:8px;font:500 10px var(--mono)">30–40: STARTING OUT • 60–65: MEDIUM</p>
+        <div id="stats" style="margin-block:14px 24px"></div>
+        <div class="status row"><span>🎓 Status: active BS IT student</span><span>APC // Makati</span></div>
+      </article>
+    </div>
+  </section>
+
+  <section id="missions">
+    <div class="head"><div><div class="eyebrow p">Free roam // Off the clock</div><h2>Hobbies // Side missions</h2></div></div>
+    <div class="three">
+      <article class="panel mission">
+        <div class="shot"><img src="images/cycling.jpg" alt="Krissh in a cycling kit with a red bike on a road, Mayon Volcano behind him" style="object-position:50% 75%"></div>
+        <div class="body"><h3>Cycling rides</h3><p>Just me, the pedals and a long stretch of road. Cycling is my free-roam mission that clears my head after heavy coding weeks. The climbs are tough, but the view at the top always pays off. A volcano in the background and an empty highway ahead is my kind of map. It also teaches me patience, one pedal stroke at a time.</p></div>
+        <div class="foot g"><span>Reward: +25 stamina</span><button type="button" data-msg="Ride started. Stamina +25">Start ride ▶</button></div>
+      </article>
+      <article class="panel mission">
+        <div class="shot"><img id="moto" src="images/moto.jpg" alt="Krissh standing beside a black motorcycle" style="object-position:22% 50%"><button type="button" class="flip" id="flip">Next photo ▸</button></div>
+        <div class="body"><h3>Motorcycle runs</h3><p>Helmet on, engine warm, and the city opens up. Riding teaches me to stay focused and read the road before making a move. A good ride with the crew beats any loading screen. I also like checking the parts and seeing how the machine works, so riding and hands-on tinkering go together for me.</p></div>
+        <div class="foot p"><span>Reward: +30 driving</span><button type="button" data-msg="Vroom! Driving skill +30">Rev engine ▶</button></div>
+      </article>
+      <article class="panel mission">
+        <div class="shot"><span aria-hidden="true">🏀</span><label class="swap">📷 Add photo<input type="file" accept="image/*"></label></div>
+        <div class="body"><h3>Basketball</h3><p>The court is where I trade keyboards for crossovers. I love the fast breaks, the extra pass and that clean sound of a three going in. Win or lose, I'm always down for one more game. It keeps me fit and reminds me that good teamwork wins more than solo plays.</p></div>
+        <div class="foot y"><span>Reward: +25 court vision</span><button type="button" data-msg="Swish! Court vision +25">Shoot 3PT ▶</button></div>
+      </article>
+    </div>
+  </section>
+
+  <section id="gallery">
+    <div class="head"><div><div class="eyebrow c">Snapmatic // Camera roll</div><h2>Picture gallery</h2></div></div>
+    <div id="galleryApp"></div>
+  </section>
+
+  <section id="projects">
+    <div class="head"><div><div class="eyebrow y">Mission archive // Co-op builds</div><h2>Projects // Crew heists</h2></div><span class="tag y">Solo heists: 0 // Crew missions: 2</span></div>
+    <div class="brief"><h3 class="c">Mission briefing // Co-op mode active</h3><p>Wala pa akong solo project na ako lang ang gumawa sa ngayon. Every build in my logbook so far is a <b>collaborative crew heist</b> with my teammates at Asia Pacific College. Check out our UI/UX and OutSystems squad missions below!</p></div>
+    <div class="two">
+      <article class="panel proj">
+        <div class="shot">
+          <img src="images/rethrift.jpg" alt="RE-THRIFT member log-in screen">
+          <label class="swap">📷 Swap screenshot<input type="file" accept="image/*"></label>
+        </div>
+        <div class="body">
+          <div class="row"><span class="eyebrow y">UI/UX final project // Group build</span><span class="tag g">Team mission</span></div>
+          <h3>RE-THRIFT: Curated vintage platform</h3>
+          <p>Collaborated with our UI/UX project crew to design a vintage fashion e-commerce experience ("Real clothes. Real history."). Focused on split-screen editorial storytelling, warm-vs-navy contrast and clean member log-in flows.</p>
+          <div class="tags"><span class="tag y">UI/UX design</span><span class="tag c">Wireframing &amp; prototyping</span><span class="tag">Group collaboration</span></div>
+          <button type="button" class="btn gold wide" data-intel="thrift">📂 Inspect mission intel</button>
+        </div>
+      </article>
+      <article class="panel proj">
+        <div class="shot">
+          <img src="images/fsm.jpg" alt="Field Service Manager App title slide by OS Squad">
+          <label class="swap">📷 Swap screenshot<input type="file" accept="image/*"></label>
+        </div>
+        <div class="body">
+          <div class="row"><span class="eyebrow p">OutSystems project // OS Squad</span><span class="tag g">Team mission</span></div>
+          <h3>Field Service Manager App</h3>
+          <p>Built alongside our <b>OS Squad</b> team using OutSystems low-code development. It streamlines technician dispatch, work-order tracking and on-site service management with a bold, high-contrast interface.</p>
+          <div class="tags"><span class="tag p">OutSystems</span><span class="tag y">Field service management</span><span class="tag">OS Squad build</span></div>
+          <button type="button" class="btn pink wide" data-intel="fsm">📂 Inspect mission intel</button>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="socials">
+    <div class="head"><div><div class="eyebrow c">iFruit OS // Direct comms</div><h2>Socials // iFruit phonebook</h2></div><span class="eyebrow c">5G LS-NET</span></div>
+    <div class="phone">
+      <div class="top row"><span>iFRUIT // ZHEN &amp; KRISSH</span><span class="g">100%</span></div>
+      <a href="https://www.facebook.com/share/1HVNkyDF5L/?mibextid=wwXIfr" target="_blank" rel="noopener"><span class="ico" style="color:#5a9bff">f</span><span>FACEBOOK // LIFEINVADER<small>Krissh Zhenver D. Macatuggal</small></span><span class="go" style="color:#5a9bff">OPEN ↗</span></a>
+      <a href="https://github.com/Zhenver-com/webprog-CF251-html-lessons" target="_blank" rel="noopener"><span class="ico g">&lt;/&gt;</span><span>GITHUB // CODE REPOSITORY<small>Zhenver-com/webprog-CF251-html-lessons</small></span><span class="go g">INSPECT ↗</span></a>
+      <a href="https://www.linkedin.com/in/krissh-zhenver-macatuggal-42a043378/" target="_blank" rel="noopener"><span class="ico c">in</span><span>LINKEDIN // PROFESSIONAL NETWORK<small>Krissh Zhenver Macatuggal, BS IT @ APC</small></span><span class="go c">LINK UP ↗</span></a>
+    </div>
+  </section>
+
+  <section id="guestbook"><h2>Guestbook (needs JavaScript and internet)</h2></section>
+
+  <section id="resources">
+    <div class="head"><div><div class="eyebrow y">Case file // Sources</div><h2>Resources &amp; credits</h2></div></div>
+    <div class="panel table">
+      <table>
+        <caption>Everything used to build this site</caption>
+        <thead><tr><th scope="col">Resource</th><th scope="col">Used for</th><th scope="col">Link</th></tr></thead>
+        <tbody>
+          <tr><td>Vue.js 3.5.13</td><td>Picture gallery and guestbook components</td><td><a href="https://vuejs.org/">vuejs.org</a></td></tr>
+          <tr><td>jsDelivr</td><td>Delivers the Vue.js file</td><td><a href="https://www.jsdelivr.com/">jsdelivr.com</a></td></tr>
+          <tr><td>Google Fonts</td><td>Anton, Chakra Petch, Inter, JetBrains Mono</td><td><a href="https://fonts.google.com/">fonts.google.com</a></td></tr>
+          <tr><td>Grand Theft Auto V by Rockstar Games</td><td>Inspiration for the theme. This is a school project and is not affiliated.</td><td><a href="https://www.rockstargames.com/gta-v">rockstargames.com</a></td></tr>
+          <tr><td>Claude by Anthropic</td><td>AI assistance with HTML, CSS, JavaScript, Vue code and wording</td><td>Chat link to be added</td></tr>
+          <tr><td>Other AI assistant</td><td>AI assistance with the template design</td><td>Chat link to be added</td></tr>
+          <tr><td>Photos and screenshots</td><td>Profile, hobbies and group projects</td><td>Provided by Krissh</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer><b>KRISSH ZHENVER D. MACATUGGAL <span class="g">// ZHEN</span></b><span>Asia Pacific College • BS IT • Los Santos wanted edition</span></footer>
+</main>
+
+<dialog id="intel"><h3 id="intelTitle">Mission intel</h3><ul id="intelList"></ul><form method="dialog" style="padding:0"><button class="btn">Close</button></form></dialog>
+<div id="toast" role="status" hidden></div>
+
+<script src="https://cdn.jsdelivr.net/npm/vue@3.5.13/dist/vue.global.prod.js"></script>
+<script src="js/script.js"></script>
+<script src="js/components.js"></script>
+</body>
+</html>
